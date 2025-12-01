@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Solutions Compilation</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --accent-color: #bb86fc;
+            --secondary-color: #03dac6;
+            --border-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            color: var(--accent-color);
+        }
+
+        h1 {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .problem-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .problem-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .step {
+            margin-bottom: 15px;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #ffb74d; /* Orange for steps */
+            margin-bottom: 5px;
+        }
+
+        .final-answer {
+            background-color: rgba(3, 218, 198, 0.1);
+            border-left: 4px solid var(--secondary-color);
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        code {
+            background-color: #2d2d2d;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+        }
+
+        /* Scroll to top button */
+        .toc {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        .toc a {
+            color: var(--accent-color);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Math Solutions Compilation</h1>
+
+    <div class="toc">
+        <h3>Table of Contents</h3>
+        <a href="#q1">1. Quadratic Form Reduction (3x² - 2y²...)</a>
+        <a href="#q2">2. Quadratic Form Reduction (x₁² + 2x₂²...)</a>
+        <a href="#q3">3. Quadratic Form Reduction (-x² + y²...)</a>
+        <a href="#q4">4. Matrix Diagonalization</a>
+        <a href="#q5">5. Optimization: Box Dimensions</a>
+        <a href="#q6">6. Taylor Series Expansions</a>
+        <a href="#q7">7. Curvature & Evolutes</a>
+        <a href="#q8">8. Series Convergence Tests</a>
+        <a href="#q9">9. Lagrange Multipliers (Sphere Temp)</a>
+        <a href="#q10">10. Eigenvalues & Cayley-Hamilton (Various Matrices)</a>
+    </div>
+
+    <div id="q1" class="problem-card">
+        <div class="problem-title">1. Quadratic Form Reduction</div>
+        <p><strong>Problem:</strong> Reduce \(3x^2 - 2y^2 - z^2 - 4xy + 8xz + 12yz\) to canonical form.</p>
+        
+        <div class="step">
+            <div class="step-title">Matrix A</div>
+            $$ A = \begin{pmatrix} 3 & -2 & 4 \\ -2 & -2 & 6 \\ 4 & 6 & -1 \end{pmatrix} $$
+        </div>
+        <div class="step">
+            <div class="step-title">Eigenvalues</div>
+            Characteristic equation: \(\lambda^3 - 63\lambda + 162 = 0\) <br>
+            Roots: \(\lambda = 3, 6, -9\)
+        </div>
+        <div class="final-answer">
+            <strong>Canonical Form:</strong> \(3Y_1^2 + 6Y_2^2 - 9Y_3^2\) <br>
+            <strong>Nature:</strong> Indefinite (Rank: 3, Index: 2, Signature: 1)
+        </div>
+    </div>
+
+    <div id="q2" class="problem-card">
+        <div class="problem-title">2. Quadratic Form Reduction</div>
+        <p><strong>Problem:</strong> Reduce \(x_1^2 + 2x_2^2 + x_3^2 - 2x_1x_2 + 2x_2x_3\).</p>
+        
+        <div class="step">
+            <div class="step-title">Matrix A</div>
+            $$ A = \begin{pmatrix} 1 & -1 & 0 \\ -1 & 2 & 1 \\ 0 & 1 & 1 \end{pmatrix} $$
+        </div>
+        <div class="step">
+            <div class="step-title">Eigenvalues</div>
+            Characteristic equation: \(\lambda^3 - 4\lambda^2 + 3\lambda = 0\) <br>
+            Roots: \(\lambda = 0, 1, 3\)
+        </div>
+        <div class="final-answer">
+            <strong>Canonical Form:</strong> \(y_2^2 + 3y_3^2\) <br>
+            <strong>Nature:</strong> Positive Semi-Definite (Rank: 2, Index: 2, Signature: 2)
+        </div>
+    </div>
+
+    <div id="q3" class="problem-card">
+        <div class="problem-title">3. Quadratic Form Reduction</div>
+        <p><strong>Problem:</strong> Reduce \(-x^2 + y^2 + 4yz + 4zx\).</p>
+        
+        <div class="step">
+            <div class="step-title">Matrix A</div>
+            $$ A = \begin{pmatrix} -1 & 0 & 2 \\ 0 & 1 & 2 \\ 2 & 2 & 0 \end{pmatrix} $$
+        </div>
+        <div class="final-answer">
+            <strong>Eigenvalues:</strong> \(0, 3, -3\) <br>
+            <strong>Canonical Form:</strong> \(3Y_2^2 - 3Y_3^2\) <br>
+            <strong>Nature:</strong> Indefinite
+        </div>
+    </div>
+
+    <div id="q4" class="problem-card">
+        <div class="problem-title">4. Matrix Diagonalization</div>
+        <p><strong>Problem:</strong> Diagonalize \(A = \begin{pmatrix} 3 & 1 & 1 \\ 1 & 3 & -1 \\ 1 & -1 & 3 \end{pmatrix}\) using orthogonal transformation.</p>
+        
+        <div class="step">
+            <div class="step-title">Eigenvalues</div>
+            \(\lambda = 1, 4, 4\)
+        </div>
+        <div class="step">
+            <div class="step-title">Modal Matrix P (Normalized Eigenvectors)</div>
+            $$ P = \begin{pmatrix} \frac{-1}{\sqrt{3}} & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} \\ \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{2}} & \frac{-1}{\sqrt{6}} \\ \frac{1}{\sqrt{3}} & 0 & \frac{2}{\sqrt{6}} \end{pmatrix} $$
+        </div>
+        <div class="final-answer">
+            <strong>Diagonal Matrix D:</strong> \(\text{diag}(1, 4, 4)\)
+        </div>
+    </div>
+
+    <div id="q5" class="problem-card">
+        <div class="problem-title">5. Optimization: Box Dimensions</div>
+        <p><strong>Problem:</strong> Box open at top, Vol = 32cc. Minimize surface area.</p>
+        
+        <div class="step">
+            <div class="step-title">Derivation</div>
+            \(V = x^2z = 32 \implies z = 32/x^2\) (assuming square base) <br>
+            \(S = x^2 + 4xz = x^2 + 128/x\) <br>
+            \(dS/dx = 2x - 128/x^2 = 0 \implies x^3 = 64 \implies x = 4\)
+        </div>
+        <div class="final-answer">
+            <strong>Dimensions:</strong> Length = 4cm, Width = 4cm, Height = 2cm.
+        </div>
+    </div>
+
+    <div id="q6" class="problem-card">
+        <div class="problem-title">6. Taylor Series Expansions</div>
+        
+        <div class="step">
+            <p><strong>A) \(x^2y + 3y - 2\) at (1, -2)</strong></p>
+            Result: \(-10 - 4(x-1) + 4(y+2) - 2(x-1)^2 + 2(x-1)(y+2)\)
+        </div>
+        <div class="step">
+            <p><strong>B) \(e^{xy}\) at (1, 1)</strong></p>
+            Result: \(e[1 + (x-1) + (y-1) + \frac{1}{2}(x-1)^2 + 2(x-1)(y-1) + \frac{1}{2}(y-1)^2]\)
+        </div>
+        <div class="step">
+            <p><strong>C) \(e^x \cos y\) at (0, 0)</strong></p>
+            Result: \(1 + x + \frac{x^2}{2} - \frac{y^2}{2} + \frac{x^3}{6} - \frac{xy^2}{2}\)
+        </div>
+    </div>
+
+    <div id="q7" class="problem-card">
+        <div class="problem-title">7. Geometry: Curvature</div>
+        
+        <div class="step">
+            <p><strong>A) Evolute of \(y^2 = 4ax\)</strong></p>
+            Equation: \(27ay^2 = 4(x-2a)^3\)
+        </div>
+        <div class="step">
+            <p><strong>B) Circle of Curvature for \(y^2 = 12x\) at (3,6)</strong></p>
+            Center \((15, -6)\), Radius \(\rho^2 = 288\) <br>
+            Equation: \((x-15)^2 + (y+6)^2 = 288\)
+        </div>
+        <div class="step">
+            <p><strong>C) Circle of Curvature for \(\sqrt{x} + \sqrt{y} = \sqrt{a}\)</strong></p>
+            Center \((\frac{3a}{4}, \frac{3a}{4})\), Radius \(\rho = a/\sqrt{2}\) <br>
+            Equation: \(x^2 + y^2 - \frac{3a}{2}(x+y) + \frac{5a^2}{8} = 0\)
+        </div>
+    </div>
+
+    <div id="q8" class="problem-card">
+        <div class="problem-title">8. Series Convergence Tests</div>
+        
+        <div class="step">
+            <p><strong>1) \(\sum \frac{1}{n(n+1)(n+2)}\) (similar form)</strong></p>
+            Comparison with \(1/n^2\). <strong>Convergent</strong>.
+        </div>
+        <div class="step">
+            <p><strong>2) \(\sum \frac{1}{n(n+1)}\)</strong></p>
+            Telescoping series. Sum = 1. <strong>Convergent</strong>.
+        </div>
+        <div class="step">
+            <p><strong>3) \(\sum \frac{1}{n^n}\)</strong></p>
+            Comparison with \(1/n^2\). <strong>Convergent</strong>.
+        </div>
+        <div class="step">
+            <p><strong>4) \(\sum \frac{2 \cdot 4 \cdots (2n)}{3 \cdot 5 \cdots (2n+1)}\)</strong></p>
+            Raabe's Test limit = 1/2. <strong>Divergent</strong>.
+        </div>
+    </div>
+
+    <div id="q9" class="problem-card">
+        <div class="problem-title">9. Optimization: Lagrange Multipliers</div>
+        <p><strong>Problem:</strong> Extremes of \(T = 400xyz^2\) on sphere \(x^2+y^2+z^2=1\).</p>
+        
+        <div class="step">
+            <div class="step-title">Critical Points</div>
+            \(x^2 = y^2 = 1/4\), \(z^2 = 1/2\).
+        </div>
+        <div class="final-answer">
+            <strong>Highest Temp:</strong> 50 <br>
+            <strong>Lowest Temp:</strong> -50
+        </div>
+    </div>
+
+    <div id="q10" class="problem-card">
+        <div class="problem-title">10. Matrix Algebra (Eigenvalues, C-H Theorem)</div>
+        
+        <div class="step">
+            <p><strong>Matrix 1:</strong> \(\begin{pmatrix} 10 & -2 & -5 \\ -2 & 2 & 3 \\ -5 & 3 & 5 \end{pmatrix}\). Eigenvalues: \(0, 3, 14\).</p>
+        </div>
+        <div class="step">
+            <p><strong>Matrix 2:</strong> \(\begin{pmatrix} 1 & 0 & -1 \\ 1 & 2 & 1 \\ 2 & 2 & 3 \end{pmatrix}\). Eigenvalues: \(1, 2, 3\).</p>
+        </div>
+        <div class="step">
+            <p><strong>Matrix 3:</strong> \(\begin{pmatrix} 11 & -4 & -7 \\ 7 & -2 & -5 \\ 10 & -4 & -6 \end{pmatrix}\). Eigenvalues: \(0, 1, 2\).</p>
+        </div>
+        <div class="step">
+            <p><strong>Matrix 4:</strong> \(\begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 0 \\ 1 & 1 & 2 \end{pmatrix}\). Inverse via C-H Theorem found.</p>
+        </div>
+        <div class="step">
+            <p><strong>Matrix 5 (Powers):</strong> \(A^4\) for \(\begin{pmatrix} 2 & -1 & 2 \\ -1 & 2 & -1 \\ 1 & -1 & 2 \end{pmatrix}\) calculated using \(A^4 = 28A^2 - 45A + 18I\).</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
